@@ -1,0 +1,48 @@
+num_alunos = int(input('Quantos alunos na sala? '))
+
+turma = []
+
+lista_num_alunos = list(range(1, (num_alunos + 1)))
+
+
+lista_aprovados = []
+lista_recuperacao = []
+lista_reprovados = []
+lista_num_alunos2 = list(range(num_alunos))
+
+for i in lista_num_alunos:
+    aluno = {}
+    nome_aluno = input(f'Digite o nome do aluno {i}: ')
+    nota1 = float(input('Digite a primeira nota: '))
+    nota2 = float(input('Digite a segunda nota do aluno: '))
+    media = (nota1 + nota2)/2
+    lista_notas = [nota1, nota2]
+    aluno['nome'] = nome_aluno
+    aluno['notas'] = lista_notas
+    aluno['media'] = media
+    turma.append(aluno)
+
+for item in lista_num_alunos2:
+    if (turma[(item )]['media']) > 7.0:
+        lista_aprovados.append(turma[(item)]['nome'])
+    elif (turma[(item)]['media']) < 5.0:
+        lista_reprovados.append(turma[(item)]['nome'])
+    else:
+        lista_recuperacao.append(turma[(item)]['nome'])
+
+print('----------------------------------------------------------------------------------------------------------')
+print('----------------------------------------------------------------------------------------------------------')
+print(''' Para receber a lista desejada, utilize o seguinte código:
+            1 - Para a lista dos alunos aprovados;
+            2 - Para a lista dos alunos em recuperação;
+            3 - Para a lista dos alunos reprovados. ''')
+print('----------------------------------------------------------------------------------------------------------')
+print('----------------------------------------------------------------------------------------------------------')
+escolha = int(input('Digite o código da lista, a qual deseja ser exibida: '))
+
+if escolha == 1:
+    print(f'A lista dos alunos aprovados é: {lista_aprovados}.')
+elif escolha == 3:
+    print(f'A lista do(s) aluno(s) reprovado(s) é: {lista_reprovados}. ')
+else:
+    print(f'A lista do(s) aluno(s) em recuperação é: {lista_recuperacao}. ')
